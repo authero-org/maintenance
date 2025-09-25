@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pterodactyl Panel - Sedang Maintenance</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e5e7eb;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 600px;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .logo {
+            margin-bottom: 2rem;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .logo i {
+            font-size: 4rem;
+            color: #4ade80;
+            margin-bottom: 1rem;
+        }
+
+        .logo h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #f9fafb;
+            margin-bottom: 0.5rem;
+        }
+
+        .logo .subtitle {
+            color: #9ca3af;
+            font-size: 1.1rem;
+            font-weight: 400;
+        }
+
+        .maintenance-card {
+            position: relative;
+            background: #2d2d2d !important;
+            border-radius: 12px !important;
+            overflow: hidden;
+            transition: transform .2s, border-color .2s;
+            border: 2px solid rgba(255,255,255,0.2) !important;
+            padding: 3rem 2rem;
+            margin: 2rem 0;
+        }
+
+        .maintenance-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .maintenance-card:active {
+            transform: none !important;
+            border-color: rgba(255,255,255,0.05) !important;
+            transition: border-color .1s ease !important;
+        }
+
+        .maintenance-card p.font-header {
+            color: #e5e7eb !important;
+            font-weight: 600;
+            z-index: 1;
+            position: relative;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .maintenance-card .font-semibold {
+            color: #f9fafb !important;
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .maintenance-card i.card-icon {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            font-size: 64px;
+            color: rgba(255,255,255,0.08);
+            pointer-events: none;
+        }
+
+        .card-level-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: rgba(0,255,0,0.1);
+            z-index: 1;
+        }
+
+        .card-level-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #16a34a, #4ade80);
+            transition: width .4s ease;
+            animation: progress 4s ease-in-out infinite;
+        }
+
+        .status-icons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+
+        .status-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 1rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 8px;
+            min-width: 120px;
+        }
+
+        .status-item i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: #fbbf24;
+        }
+
+        .status-item.checking i {
+            color: #3b82f6;
+            animation: spin 2s linear infinite;
+        }
+
+        .status-item.maintenance i {
+            color: #f59e0b;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .status-item.soon i {
+            color: #10b981;
+            animation: bounce 1s ease-in-out infinite;
+        }
+
+        .status-text {
+            font-size: 0.9rem;
+            color: #9ca3af;
+        }
+
+        .eta {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            border-radius: 8px;
+            padding: 1rem;
+            margin: 1.5rem 0;
+        }
+
+        .eta i {
+            color: #10b981;
+            margin-right: 0.5rem;
+        }
+
+        .contact-info {
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .contact-info p {
+            color: #9ca3af;
+            margin-bottom: 0.5rem;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: #4ade80;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            background: rgba(74, 222, 128, 0.1);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contact-links a:hover {
+            background: rgba(74, 222, 128, 0.2);
+            transform: translateY(-1px);
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        @keyframes progress {
+            0% { width: 0%; }
+            50% { width: 75%; }
+            100% { width: 0%; }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .logo h1 {
+                font-size: 2rem;
+            }
+            
+            .maintenance-card {
+                padding: 2rem 1.5rem;
+            }
+            
+            .status-icons {
+                gap: 1rem;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <i class="fas fa-dragon"></i>
+            <h1>Pterodactyl Panel</h1>
+            <p class="subtitle">Authero Server</p>
+        </div>
+
+        <div class="maintenance-card">
+            <i class="fas fa-tools card-icon"></i>
+            <p class="font-header">Sedang Dalam Maintenance</p>
+            <div class="font-semibold">
+                Panel sedang menjalani pemeliharaan terjadwal untuk meningkatkan performa dan stabilitas sistem. 
+                Mohon tunggu beberapa saat, kami akan kembali online segera.
+            </div>
+            <div class="card-level-bar">
+                <div class="card-level-fill"></div>
+            </div>
+        </div>
+
+        <div class="status-icons">
+            <div class="status-item checking">
+                <i class="fas fa-cogs"></i>
+                <span class="status-text">Checking Systems</span>
+            </div>
+            <div class="status-item maintenance">
+                <i class="fas fa-wrench"></i>
+                <span class="status-text">Under Maintenance</span>
+            </div>
+            <div class="status-item soon">
+                <i class="fas fa-rocket"></i>
+                <span class="status-text">Back Online Soon</span>
+            </div>
+        </div>
+
+        <div class="eta">
+            <i class="fas fa-clock"></i>
+            <strong>Estimasi Waktu Penyelesaian:</strong> 2-3 jam dari sekarang
+        </div>
+
+        <div class="maintenance-card">
+            <i class="fas fa-info-circle card-icon"></i>
+            <p class="font-header">Yang Sedang Dikerjakan</p>
+            <div class="font-semibold">
+                • Update UI website
+            </div>
+            <div class="card-level-bar">
+                <div class="card-level-fill" style="animation-delay: 1s;"></div>
+            </div>
+        </div>
+
+        <div class="contact-info">
+            <p>Butuh bantuan atau ada pertanyaan?</p>
+            <div class="contact-links">
+                <a href="mailto:cs@authero.id">
+                    <i class="fas fa-envelope"></i>
+                    Email Support
+                </a>
+                <a href="https://t.me/authero_id">
+                    <i class="fab fa-telegram"></i>
+                    Telegram
+                </a>
+                <a href="https://wa.me/6281324846720">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        setTimeout(() => {
+            location.reload();
+        }, 300000);
+
+        function updateTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('id-ID');
+            document.title = `Pterodactyl Panel - Maintenance (${timeString})`;
+        }
+        
+        setInterval(updateTime, 1000);
+        updateTime();
+    </script>
+</body>
+</html>
